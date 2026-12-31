@@ -1,0 +1,68 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: product-service
+  # color full output
+  output:
+    ansi:
+      enabled: always
+  # JPA Configuration
+  jpa:
+    database: mysql
+    open-in-view: true
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+  # Database Configuration
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/order_management_system_product_db}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:admin@123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+
+  # admin configuration added
+  boot:
+    admin:
+      client:
+        enabled: true
+        url: http://localhost:1111
+        instance:
+          service-base-url: http://localhost:${server.port}/
+          management-base-url: http://localhost:${server.port}/
+          health-url: http://localhost:${server.port}/actuator/health/
+          management-url: http://localhost:${server.port}/actuator/
+
+
+
+# eureka server configuration
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: false
+    register-with-eureka: true
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+    instance-id: ${spring.application.name}:${server.port}
+    health-check-url: ${spring.application.name}:${server.port}/actuator/health
+
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+# Swagger ui configuration
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+
+
