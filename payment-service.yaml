@@ -1,0 +1,53 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: payment-service
+  output:
+    ansi:
+      enabled: always
+
+  # Database configuration
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/order_management_system_payment_db}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:admin@123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  # jpa configuration
+  jpa:
+    show-sql: true
+    open-in-view: true
+    hibernate:
+      ddl-auto: update
+    database: mysql
+
+  boot:
+    admin:
+      client:
+        enabled: true
+        url: http://localhost:1111
+        instance:
+          management-base-url: http://localhost:${server.port}
+          management-url: http://localhost:${server.port}/actuator
+          health-url: http://localhost:${server.port}/actuator/health
+eureka:
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+
+
+
+
