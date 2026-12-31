@@ -1,0 +1,73 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: order-service
+
+#  color full output
+  output:
+    ansi:
+      enabled: always
+
+#  database configuration
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/order_management_system_order_db}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:admin@123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+
+# jpa configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: true
+
+
+  boot:
+    admin:
+      client:
+        enabled: true
+        url: http://localhost:1111
+        instance:
+          management-base-url: http://localhost:${server.port}
+          service-url: http://localhost:${server.port}
+          health-url: http://localhost:${server.port}/actuator/health
+          management-url: http://localhost:${server.port}/actuator
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: false
+    register-with-eureka: true
+
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+    instance-id: ${spring.application.name}:${server.port}
+    health-check-url: ${spring.application.name}:${server.port}/actuator/health
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+
+# Swagger ui configuration
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+
+
+service:
+  product:
+    base-url: ${PRODUCT_SERVICE_URL:http://localhost:8082}
