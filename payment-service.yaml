@@ -10,8 +10,8 @@ spring:
   # Database configuration
   datasource:
     url: ${DB_URL:jdbc:mysql://localhost:3306/order_management_system_payment_db}
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:admin@123}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
   # jpa configuration
   jpa:
