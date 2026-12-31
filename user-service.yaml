@@ -1,1 +1,54 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: user-service
+  output:
+    ansi:
+      enabled: ALWAYS
+  jpa:
+    database: MYSQL
+    open-in-view: true
+    hibernate:
+      ddl-auto: update
+
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/order_management_system_user_db}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:admin@123}
+    connection-fetch: eager
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  boot:
+    admin:
+      client:
+        url: http://localhost:1111
+        instance:
+          management-base-url: http://localhost:${server.port}/
+          management-url: http://localhost:${server.port}/actuator
+          health-url: http://localhost:${server.port}/actuator/health
+          service-url: http://localhost:${server.port}/
+
+eureka:
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+    health-check-url: ${spring.application.name}:${server.port}/actuator/health
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
 
