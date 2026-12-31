@@ -1,0 +1,54 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: notification-service
+  output:
+    ansi:
+      enabled: always
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/order_management_system_notification_db}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:admin@123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database: mysql
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+    open-in-view: true
+
+  boot:
+    admin:
+      client:
+        enabled: true
+        url: http://localhost:1111
+        instance:
+          service-base-url: http://locahost:${server.port}/
+          management-base-url: http://localhost:${server.port}/
+          management-url: http://localhost:${server.port}/actuator/
+          health-url: http://localhost:${server.port}/actuator/health/
+
+
+eureka:
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+  client:
+    enabled: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
