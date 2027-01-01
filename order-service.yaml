@@ -63,7 +63,7 @@ springdoc:
   api-docs:
     enabled: true
   swagger-ui:
-    enabled: true
+    enabled: true  
     path: /swagger-ui.html
 
 
@@ -71,3 +71,18 @@ springdoc:
 service:
   product:
     base-url: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+
+# Circuit Breaker Configuration
+resilience4j:
+  circuitbreaker:
+    instances:
+      productService:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        permittedNumberOfCallsInHalfOpenState: 2
+        automaticTransitionFromOpenToHalfOpeEnabled: true
+
+
