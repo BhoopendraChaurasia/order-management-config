@@ -100,6 +100,8 @@ resilience4j:
       productService:
         timeoutDuration: 2s
         cancelRunningFuture: true
+
+  # Open Feign Timeout Configuration
         
       
 
