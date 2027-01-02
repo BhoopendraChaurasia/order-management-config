@@ -91,9 +91,17 @@ resilience4j:
       productService:
         maxAttempts: 3
         waitDuration: 500ms
-        enableExponentialBackoff: true
-        exponentialBackoffMultiplier: 2
+        retryExceptions: feign.RetryableException
+        ignoreExceptions: io.github.resilience4j.circuitbreaker.CallNotPermittedException
+       
+  # Timeout Configuration
+  timelimiter:
+    instances:
+      productService:
+        timeoutDuration: 2s
+        cancelRunningFuture: true
         
+      
 
 
 
