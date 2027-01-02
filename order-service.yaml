@@ -37,6 +37,15 @@ spring:
           health-url: http://localhost:${server.port}/actuator/health
           management-url: http://localhost:${server.port}/actuator
 
+  # Open Feign Timeout Configuration
+  cloud:
+    openFeign:
+      client:
+        config:
+          productService:
+            connectTimeout: 2000
+            readTimeout: 7000
+
 
 eureka:
   client:
@@ -101,7 +110,7 @@ resilience4j:
         timeoutDuration: 2s
         cancelRunningFuture: true
 
-  # Open Feign Timeout Configuration
+  
         
       
 
